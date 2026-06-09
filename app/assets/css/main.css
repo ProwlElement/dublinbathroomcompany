@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand colour system */
+  --color-brand: #1F2937;        /* primary  */
+  --color-brand-2: #6B7280;      /* secondary */
+  --color-accent: #D6B98C;       /* warm sand accent */
+  --color-accent-strong: #C7A574;/* accent hover/darker */
+  --color-cream: #FAFAF8;        /* page background */
+  --color-surface: #FFFFFF;      /* cards / surfaces */
+  --color-ink: #111827;          /* primary text */
+  --color-muted: #9CA3AF;        /* muted text */
+  --color-line: #EBE9E3;         /* hairline borders */
+
+  /* Typography */
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Radii */
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.75rem;
+
+  /* Shadows */
+  --shadow-soft: 0 10px 30px -12px rgba(31, 41, 55, 0.18);
+  --shadow-card: 0 24px 60px -28px rgba(31, 41, 55, 0.30);
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4, h5, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-brand);
+  }
+
+  /* Focus visibility for accessibility */
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  .container-px {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10;
+  }
+
+  .btn-primary,
+  .btn-accent,
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-300;
+  }
+
+  .btn-primary {
+    @apply bg-brand text-white shadow-soft hover:bg-ink hover:-translate-y-0.5;
+  }
+
+  .btn-accent {
+    @apply bg-accent text-brand hover:bg-accent-strong hover:-translate-y-0.5;
+  }
+
+  .btn-ghost {
+    @apply border border-line bg-white/70 text-brand hover:border-brand/30 hover:bg-white;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-brand-2;
+  }
+
+  .card {
+    @apply rounded-2xl border border-line bg-surface shadow-soft;
+  }
+}
+
+/* Page transitions */
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(8px);
+}
+.page-leave-to {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .page-enter-active,
+  .page-leave-active { transition: none; }
+  * { animation-duration: 0.001ms !important; }
+}
